@@ -1,0 +1,58 @@
+    .formulir {
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: #E4EBDD;
+    border-radius: 12px;
+    box-sizing: border-box;
+    flex-direction: column;
+    }
+
+    .formulir label {
+    display: block;
+    color: #263D2B;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    }
+
+    .formulir input,
+    .formulir select {
+    display: block;
+    width: 100%;
+    padding: 0.85rem 1rem;
+    margin-bottom: 2rem;
+    background-color: #263D2B;
+    color: #E4EBDD;
+    border: 1px solid #c4c4c4;
+    border-radius: 6px;
+    font: inherit;
+    box-sizing: border-box;
+    }
+
+    .formulir [role='alert'] {
+    margin: 0;
+    color: #b42318;
+    font-size: 0.9rem;
+    }
+
+    .formulir button {
+    align-self: flex-start;
+    margin-top: 1rem;
+    padding: 0.6rem 1.5rem;
+    border: 0;
+    border-radius: 6px;
+    background: #263D2B;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+    .formulir button {
+        align-self: stretch;
+    }
+    }
+    
+    .isi h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    }

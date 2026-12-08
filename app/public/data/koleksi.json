@@ -1,0 +1,91 @@
+[
+  {
+    "id": "1",
+    "judul": "Komputer",
+    "kategori": "Komputer",
+    "kodeAlat": "KOM01",
+    "jumlah": 30,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "2",
+    "judul": "Infokus",
+    "kategori": "Komputer",
+    "kodeAlat": "KOM02",
+    "jumlah": 3,
+    "kondisi": "Perlu Servis"
+  },
+  {
+    "id": "3",
+    "judul": "Mic",
+    "kategori": "Electronik",
+    "kodeAlat": "ELK01",
+    "jumlah": 5,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "4",
+    "judul": "Sound",
+    "kategori": "Electronik",
+    "kodeAlat": "ELK02",
+    "jumlah": 1,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "5",
+    "judul": "Printer",
+    "kategori": "Komputer",
+    "kodeAlat": "KOM03",
+    "jumlah": 2,
+    "kondisi": "Rusak"
+  },
+    {
+    "id": "6",
+    "judul": "Solder",
+    "kategori": "Electronik",
+    "kodeAlat": "ELK03",
+    "jumlah": 5,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "7",
+    "judul": "Laptop Lab1",
+    "kategori": "Komputer",
+    "kodeAlat": "KOM04",
+    "jumlah": 10,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "8",
+    "judul": "Router",
+    "kategori": "Komputer",
+    "kodeAlat": "KOM05",
+    "jumlah": 2,
+    "kondisi": "Perlu Servis"
+  },
+  {
+    "id": "9",
+    "judul": "Kabel UTP",
+    "kategori": "Electronik",
+    "kodeAlat": "ELK04",
+    "jumlah": 10,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "10",
+    "judul": "Crimping",
+    "kategori": "Electronik",
+    "kodeAlat": "ELK05",
+    "jumlah": 5,
+    "kondisi": "Baik"
+  },
+    {
+    "id": "11",
+    "judul": "Arduino Uno",
+    "kategori": "Electronik",
+    "kodeAlat": "ELK06",
+    "jumlah": 10,
+    "kondisi": "Baik"
+  }
+  
+]

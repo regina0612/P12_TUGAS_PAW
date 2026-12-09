@@ -96,11 +96,6 @@ def delete_item(item_id: int, db: Session = Depends(get_db)):
 
     return {"message": "Item berhasil dihapus"}
 
-
-# ==================================
-# ROUTER KATEGORI
-# ==================================
-
 kategori_router = APIRouter(
     prefix="/kategori",
     tags=["Kategori"]
@@ -163,3 +158,59 @@ def delete_kategori(kategori_id: int, db: Session = Depends(get_db)):
         )
 
     return {"message": "Kategori berhasil dihapus"}
+
+#endpoint post
+@router.post(
+    "/saran-kategori",
+    response_model=schemas.SaranKategoriResponse
+)
+async def saran_kategori(data: schemas.SaranKategoriRequest):
+
+    try:
+        async with httpx.AsyncClient(timeout=60.0) as client:
+            response = await client.post(
+                f"{LLM_BASE_URL.rstrip('/')}/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {LLM_API_KEY}"
+                },
+                json={
+                    "model": LLM_MODEL,
+                    "messages": [
+                        {
+                            "role": "system",
+                            "content": (
+                                "Kamu adalah asisten inventaris "
+                                "laboratorium. Tugasmu memberikan "
+                                "saran kategori barang berdasarkan "
+                                "nama dan deskripsi barang. "
+                                "Jawab hanya dalam format JSON "
+                                "dengan atribut kategori dan alasan."
+                            )
+                        },
+                        {
+                            "role": "user",
+                            "content": (
+                                f"Nama barang: {data.judul}. "
+                                f"Deskripsi: {data.deskripsi}"
+                            )
+                        }
+                    ],
+                    "response_format": {
+                        "type": "json_object"
+                    }
+                }
+            )
+
+            response.raise_for_status()
+
+            hasil = response.json()["choices"][0]["message"]["content"]
+
+            return schemas.SaranKategoriResponse.model_validate_json(
+                hasil
+            )
+
+    except Exception:
+        raise HTTPException(
+            status_code=502,
+            detail="Gagal memproses saran kategori dari AI"
+        )

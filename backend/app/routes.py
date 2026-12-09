@@ -3,7 +3,15 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app import models, schemas, crud
+import os
+import httpx
+from dotenv import load_dotenv
 
+load_dotenv()
+
+LLM_BASE_URL = os.getenv("LLM_BASE_URL")
+LLM_MODEL = os.getenv("LLM_MODEL")
+LLM_API_KEY = os.getenv("LLM_API_KEY")
 
 # ROUTER ITEM
 router = APIRouter(
@@ -30,7 +38,6 @@ def get_item(item_id: int, db: Session = Depends(get_db)):
         )
 
     return item
-
 
 # POST: Menambahkan item
 @router.post("/", response_model=schemas.ItemResponse, status_code=201)

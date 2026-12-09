@@ -44,3 +44,14 @@ class KategoriResponse(BaseModel):
 class KategoriUpdate(BaseModel):
     kategori: str
     deskripsi: str
+
+# Request untuk saran kategori AI
+class SaranKategoriRequest(BaseModel):
+    judul: str
+    deskripsi: str
+
+
+# Response hasil saran kategori AI
+class SaranKategoriResponse(BaseModel):
+    kategori: str
+    alasan: str
